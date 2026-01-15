@@ -5,10 +5,7 @@
     <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#000000" />
-    <meta
-      name="description"
-      content="Web site created using create-react-app"
-    />
+    <meta name="description" content="Discover the latest fashion trends at My Clothing Store" />
     <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
     <!--
       manifest.json provides metadata used when your web app is installed on a
@@ -24,20 +21,97 @@
       work correctly both with client-side routing and a non-root public URL.
       Learn how to configure a non-root public URL by running `npm run build`.
     -->
-    <title>React App</title>
+    <title>My Clothing Store</title>
+
+    <style>
+      body { font-family: Arial, sans-serif; margin: 0; padding: 0; }
+      header { background-color: #333; color: white; padding: 1rem; text-align: center; }
+      nav ul { list-style: none; padding: 0; }
+      nav ul li { display: inline; margin: 0 1rem; }
+      nav ul li a { color: white; text-decoration: none; }
+      .hero { background-color: #f4f4f4; padding: 3rem; text-align: center; }
+      .hero h2 { margin: 0; font-size: 2.5rem; }
+      .hero p { font-size: 1.2rem; margin: 1rem 0; }
+      .hero button { background-color: #333; color: white; border: none; padding: 0.5rem 1rem; cursor: pointer; }
+      .products { display: flex; justify-content: space-around; padding: 2rem; flex-wrap: wrap; }
+      .product { border: 1px solid #ddd; padding: 1rem; width: 250px; margin: 1rem; text-align: center; }
+      footer { background-color: #333; color: white; text-align: center; padding: 1rem; }
+    </style>
+
   </head>
   <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
-    <div id="root"></div>
-    <!--
-      This HTML file is a template.
-      If you open it directly in the browser, you will see an empty page.
 
-      You can add webfonts, meta tags, or analytics to this file.
-      The build step will place the bundled scripts into the <body> tag.
+    <header>
 
-      To begin the development, run `npm start` or `yarn start`.
-      To create a production bundle, use `npm run build` or `yarn build`.
-    -->
+      <h1>My Clothing Store</h1>
+
+      <nav>
+
+        <ul>
+
+          <li><a href="#">Home</a></li>
+
+          <li><a href="#">Shop</a></li>
+
+          <li><a href="#">About</a></li>
+
+          <li><a href="#">Contact</a></li>
+
+        </ul>
+
+      </nav>
+
+    </header>
+
+    <section class="hero">
+
+      <h2>Welcome to My Clothing Store</h2>
+
+      <p>Find the perfect outfit for every occasion.</p>
+
+      <button>Shop Now</button>
+
+    </section>
+
+    <section class="products">
+
+      <div class="product">
+
+        <h3>T-Shirt</h3>
+
+        <p>$20</p>
+
+        <button>Add to Cart</button>
+
+      </div>
+
+      <div class="product">
+
+        <h3>Jeans</h3>
+
+        <p>$50</p>
+
+        <button>Add to Cart</button>
+
+      </div>
+
+      <div class="product">
+
+        <h3>Jacket</h3>
+
+        <p>$80</p>
+
+        <button>Add to Cart</button>
+
+      </div>
+
+    </section>
+
+    <footer>
+
+      <p>&copy; 2023 My Clothing Store. All rights reserved.</p>
+
+    </footer>
+
   </body>
 </html>
