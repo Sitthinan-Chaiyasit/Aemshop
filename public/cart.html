@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="description" content="ตะกร้าสินค้าและการชำระเงินที่ร้านขายเสื้อผ้า My Clothing Store" />
+    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
+    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+    <title>ตะกร้าสินค้า - My Clothing Store</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+      body { font-family: 'Poppins', sans-serif; margin: 0; padding: 0; line-height: 1.6; scroll-behavior: smooth; }
+      header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 2rem 1rem; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+      header h1 { margin: 0; font-weight: 700; font-size: 2rem; }
+      nav ul { list-style: none; padding: 0; margin-top: 1rem; }
+      nav ul li { display: inline; margin: 0 1.5rem; }
+      nav ul li a { color: white; text-decoration: none; font-weight: 400; transition: color 0.3s; }
+      nav ul li a:hover { color: #f093fb; }
+      .cart { padding: 4rem 1rem; }
+      .cart h2 { text-align: center; margin-bottom: 2rem; font-size: 2.5rem; color: #333; }
+      .cart-item { background: white; padding: 1rem; margin: 1rem 0; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); display: flex; justify-content: space-between; align-items: center; }
+      .cart-item h3 { margin: 0; }
+      .cart-item p { margin: 0; color: #667eea; font-weight: 600; }
+      .cart-item button { background: #ff4757; color: white; border: none; padding: 0.5rem 1rem; border-radius: 5px; cursor: pointer; }
+      .total { text-align: center; font-size: 1.5rem; font-weight: 700; margin: 2rem 0; }
+      .checkout { padding: 4rem 1rem; background: #f9f9f9; }
+      .checkout h2 { text-align: center; margin-bottom: 2rem; }
+      .checkout form { max-width: 600px; margin: 0 auto; }
+      .checkout label { display: block; margin: 1rem 0; font-weight: 600; }
+      .checkout input, .checkout textarea { width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 5px; }
+      .checkout button { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; padding: 1rem 2rem; border-radius: 25px; cursor: pointer; font-weight: 600; margin-top: 1rem; }
+      .bank-selection { display: flex; gap: 1rem; margin: 1rem 0; flex-wrap: wrap; }
+      .bank-btn { background: white; border: 2px solid #ddd; padding: 1rem; border-radius: 10px; cursor: pointer; display: flex; align-items: center; font-weight: 600; transition: all 0.3s; flex: 1; min-width: 200px; justify-content: center; }
+      .bank-btn:hover { border-color: #667eea; transform: translateY(-2px); box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+      .bank-btn.selected { border-color: #667eea; background: #f0f4ff; }
+      .order-confirmation { display: none; padding: 4rem 1rem; background: #e8f5e8; text-align: center; }
+      .order-confirmation h2 { color: #2d5016; margin-bottom: 1rem; }
+      .order-confirmation p { color: #333; margin-bottom: 2rem; }
+      .order-confirmation .btn { background: #28a745; color: white; border: none; padding: 1rem 2rem; border-radius: 25px; cursor: pointer; font-weight: 600; margin: 0 0.5rem; }
+      footer { background: #333; color: #ccc; text-align: center; padding: 2rem 1rem; }
+      footer p { margin: 0; font-weight: 300; }
+      @media (max-width: 768px) {
+        .cart { padding: 2rem 1rem; }
+        .checkout { padding: 2rem 1rem; }
+        .cart-item { flex-direction: column; align-items: flex-start; }
+        .bank-selection { flex-direction: column; }
+        .bank-btn { min-width: auto; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Panadda Clothing Store</h1>
+      <nav>
+        <ul>
+          <li><a href="index.html">หน้าหลัก</a></li>
+          <li><a href="shop.html">ร้านค้า</a></li>
+          <li><a href="about.html">เกี่ยวกับเรา</a></li>
+          <li><a href="contact.html">ติดต่อเรา</a></li>
+        </ul>
+      </nav>
+    </header>
+    <section class="cart">
+      <h2>ตะกร้าสินค้าของคุณ</h2>
+      <div class="cart-item">
+        <div>
+          <h3>T-Shirt</h3>
+          <p>$20</p>
+        </div>
+        <button>ลบ</button>
+      </div>
+      <div class="total">
+        <p>รวม: $20</p>
+      </div>
+    </section>
+    <section class="checkout">
+      <h2>ชำระเงิน</h2>
+      <form id="checkoutForm">
+        <label for="name">ชื่อเต็ม:</label>
+        <input type="text" id="name" required>
+        <label for="email">อีเมล:</label>
+        <input type="email" id="email" required>
+        <label for="address">ที่อยู่จัดส่ง:</label>
+        <textarea id="address" required></textarea>
+        
+        <label for="bank">เลือกวิธีการชำระเงิน:</label>
+        <div class="bank-selection">
+          <button type="button" class="bank-btn" data-bank="kbank" onclick="selectBank('kbank')">
+            <img src="https://cdn.marketingoops.com/wp-content/uploads/2017/12/klogo.jpg.webp" alt="KBank" style="width: 50px; height: 30px; margin-right: 10px;">
+            ธนาคารกสิกรไทย (KBank)
+          </button>
+          <button type="button" class="bank-btn" data-bank="ktb" onclick="selectBank('ktb')">
+            <img src="https://www.prachachat.net/wp-content/uploads/2021/02/9932BCC6-0D04-412A-BDAA-3F8665750C64.jpeg" alt="KTB" style="width: 50px; height: 30px; margin-right: 10px;">
+            ธนาคารกรุงไทย (KTB)
+          </button>
+        </div>
+        
+        <input type="hidden" id="selectedBank" name="selectedBank">
+        <button <a href="success.html">Add to Cart</a> </button>
+      </form>
+    </section>
+    
+    <section class="order-confirmation" id="orderConfirmation">
+      <h2>คำสั่งซื้อได้รับแล้ว!</h2>
+      <p>เราได้เปิดแอพธนาคารให้คุณแล้ว กรุณาทำการชำระเงินตามขั้นตอนในแอพธนาคาร</p>
+      <p>หลังจากชำระเงินเสร็จแล้ว กรุณาคลิกปุ่มด้านล่างเพื่อยืนยัน</p>
+      <button class="btn" onclick="confirmPayment()">ฉันชำระเงินเสร็จแล้ว</button>
+      <button class="btn" onclick="cancelOrder()" style="background: #dc3545;">ยกเลิกคำสั่งซื้อ</button>
+    </section>
+    
+    <footer>
+      <p>&copy; 2026 My Clothing Store. All rights reserved.</p>
+    </footer>
+    
+    <script>
+      let selectedBank = null;
+      
+      function selectBank(bank) {
+        selectedBank = bank;
+        document.getElementById('selectedBank').value = bank;
+        document.getElementById('placeOrderBtn').disabled = false;
+        
+        // Remove selected class from all buttons
+        document.querySelectorAll('.bank-btn').forEach(btn => btn.classList.remove('selected'));
+        // Add selected class to clicked button
+        document.querySelector(`[data-bank="${bank}"]`).classList.add('selected');
+      }
+      
+      document.getElementById('checkoutForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        if (!selectedBank) {
+          alert('กรุณาเลือกธนาคารสำหรับการชำระเงิน');
+          return;
+        }
+        
+        // Validate form
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const address = document.getElementById('address').value.trim();
+        
+        if (!name || !email || !address) {
+          alert('กรุณากรอกข้อมูลให้ครบถ้วน');
+          return;
+        }
+        
+        // Open bank app or website and show confirmation
+        openBankApp(selectedBank);
+        
+        // Hide checkout and show confirmation
+        document.querySelector('.checkout').style.display = 'none';
+        document.getElementById('orderConfirmation').style.display = 'block';
+        
+        // Scroll to confirmation section
+        document.getElementById('orderConfirmation').scrollIntoView({ behavior: 'smooth' });
+      });
+      
+      function openBankApp(bank) {
+        let appUrl = '';
+        let webUrl = '';
+        
+        if (bank === 'kbank') {
+          appUrl = 'kplus://'; // KBank app deep link
+          webUrl = 'https://www.kasikornbank.com/th/personal/digital-banking/k-plus'; // KBank website
+        } else if (bank === 'ktb') {
+          appUrl = 'ktb://'; // KTB app deep link
+          webUrl = 'https://www.ktb.co.th/personal-banking/mobile-banking'; // KTB website
+        }
+        
+        // Try to open app first
+        const appWindow = window.open(appUrl, '_blank');
+        
+        // If app doesn't open within 2 seconds, open web version
+        setTimeout(() => {
+          if (!appWindow || appWindow.closed) {
+            window.open(webUrl, '_blank');
+          }
+        }, 2000);
+      }
+      
+      function confirmPayment() {
+        // In a real application, you would verify payment status here
+        // Redirect to success page
+        window.location.href = 'success.html';
+      }
+      
+      function cancelOrder() {
+        if (confirm('คุณต้องการยกเลิกคำสั่งซื้อนี้หรือไม่?')) {
+          // Reset form and hide confirmation
+          document.getElementById('checkoutForm').reset();
+          document.querySelector('.checkout').style.display = 'block';
+          document.getElementById('orderConfirmation').style.display = 'none';
+          selectedBank = null;
+          document.getElementById('placeOrderBtn').disabled = true;
+          document.querySelectorAll('.bank-btn').forEach(btn => btn.classList.remove('selected'));
+        }
+      }
+    </script>
+  </body>
+</html>
